@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Felices Fiestas</title>
+
+<style>
+:root{
+    --azul:#0a1733;
+    --verde:#0f5c4b;
+    --verde-osc:#0b4a3d;
+    --oro:#c9a24d;
+    --blanco:#f4f6f8;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle at top, #132a52 0%, #070d1d 60%);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color:var(--blanco);
+    overflow:hidden;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.card{
+    width:420px;
+    padding:50px 45px;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border-radius:28px;
+    border:1px solid rgba(255,255,255,0.12);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.6);
+    text-align:center;
+    position:relative;
+    backdrop-filter: blur(12px);
+}
+
+/* TÍTULO */
+h1{
+    margin:0 0 8px 0;
+    font-size:30px;
+    font-weight:500;
+    letter-spacing:3px;
+}
+
+.subtitle{
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.7);
+    margin-bottom:38px;
+}
+
+/* ÁRBOL MINIMALISTA */
+.tree{
+    width:0;
+    height:0;
+    margin:0 auto;
+    border-left:95px solid transparent;
+    border-right:95px solid transparent;
+    border-bottom:170px solid var(--verde);
+    position:relative;
+    cursor:pointer;
+    transition:transform 1.4s ease;
+}
+
+.tree::before{
+    content:"";
+    position:absolute;
+    top:50px;
+    left:-75px;
+    border-left:75px solid transparent;
+    border-right:75px solid transparent;
+    border-bottom:135px solid var(--verde-osc);
+}
+
+.tree::after{
+    content:"";
+    position:absolute;
+    top:100px;
+    left:-60px;
+    border-left:60px solid transparent;
+    border-right:60px solid transparent;
+    border-bottom:105px solid #083f35;
+}
+
+/* ESTRELLA PROFESIONAL */
+.star{
+    position:absolute;
+    top:-46px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:32px;
+    color:var(--oro);
+    text-shadow:
+        0 0 6px rgba(201,162,77,.6);
+    animation:glow 3s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes glow{
+    0%,100%{opacity:.9;}
+    50%{opacity:1;}
+}
+
+/* MENSAJE */
+.message{
+    margin-top:34px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:all 2s ease;
+}
+
+.message p{
+    font-size:15.5px;
+    line-height:1.9;
+    color:rgba(255,255,255,.95);
+}
+
+.signature{
+    margin-top:18px;
+    font-size:14px;
+    color:var(--oro);
+    letter-spacing:1px;
+}
+
+/* APERTURA */
+.open .tree{
+    transform:scale(.93) rotateY(180deg);
+}
+
+.open .message{
+    opacity:1;
+    max-height:400px;
+}
+
+/* NIEVE DISCRETA */
+.snow{
+    position:absolute;
+    top:-10px;
+    color:white;
+    opacity:.6;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+    <h1>Felices Fiestas</h1>
+    <div class="subtitle">Mensaje Institucional</div>
+
+    <div class="tree" onclick="openTree()">
+        <div class="star">✦</div>
+    </div>
+
+    <div class="message">
+        <p>
+            Que esta Navidad sea un momento de reflexión,  
+            gratitud y esperanza.  
+            Agradecemos la confianza depositada durante este año  
+            y renovamos nuestro compromiso para el próximo.
+        </p>
+
+        <div class="signature">
+            ✨ Con los mejores deseos ✨
+        </div>
+    </div>
+
+</div>
+
+<script>
+function openTree(){
+    document.getElementById("card").classList.toggle("open");
+}
+
+// Nieve fina y elegante
+for(let i=0;i<30;i++){
+    let s=document.createElement("div");
+    s.className="snow";
+    s.innerHTML="❄";
+    s.style.left=Math.random()*100+"vw";
+    s.style.fontSize=(Math.random()*6+10)+"px";
+    s.style.animationDuration=(Math.random()*8+8)+"s";
+    document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
